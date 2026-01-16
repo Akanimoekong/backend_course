@@ -11,7 +11,7 @@ router.post('/', validateRequest(addToWatchListSchema), addToWatchList);
 
 router.delete('/:id', removeFromWatchList);
 
-router.put('/:id', validateRequest(addToWatchListSchema), updateWatchList);
+router.put('/:id', validateRequest(updateWatchListSchema), updateWatchList);
 
 // router.post('/login', login);
 

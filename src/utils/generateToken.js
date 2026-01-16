@@ -1,5 +1,4 @@
 import jwt from 'jsonwebtoken';
-import { prisma } from '../config/db.js';
 
 const generateToken = async (userId, res) => {
 

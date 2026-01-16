@@ -5,6 +5,7 @@ import { connectDB, disconnectDB } from './config/db.js';
 import movieRoutes from "./routes/movieRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import watchListRoutes from "./routes/watchListRoutes.js";
+    import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 config();
 connectDB();
 
@@ -17,6 +18,10 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/movies", movieRoutes);
 app.use("/auth", authRoutes);
 app.use("/watchlist", watchListRoutes);
+
+// Error handling middleware (must be last)
+app.use(notFound);
+app.use(errorHandler);
 
 const port = process.env.PORT || 5001;
 

@@ -1,23 +1,19 @@
 import express from 'express';
+import { createMovieSchema } from '../validators/movieValidators.js';
+import { validateRequest } from '../middleware/validateRequest.js';
+
+import { getAllMovies, create_movie, updateMovie, deleteMovie } from '../controllers/movieController.js';
+import authMiddleware from '../middleware/authMiddleware.js';
 const router = express.Router();
 
+router.use(authMiddleware);
 
-router.get('/', (req, res) => {
-    res.json({ message: 'get!' });
-});
+router.get('/getAllMovies', getAllMovies);
 
-router.post('/', (req, res) => {
-    res.json({ message: 'post!' });
-});
+router.post('/create_movie', validateRequest(createMovieSchema), create_movie);
 
-router.put('/', (req, res) => {
-    res.json({ message: 'put!' });
-});
+router.put('/update', validateRequest(createMovieSchema), updateMovie);
 
-router.delete('/', (req, res) => {
-    res.json({ message: 'delete!' });
-});
-
-
+router.delete('/delete/:id', deleteMovie);
 
 export default router;
